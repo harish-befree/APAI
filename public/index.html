@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&display=swap&text=APAI">
+<script src="js/theme.js"></script>
+<title>APAI: SOA / ROA Compliance Auditor</title>
+<meta name="apai-version" content="v70">
+<meta name="description" content="Client-side compliance auditor for Australian Statements and Records of Advice, checked against live ATO caps.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14 7l3 3"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6a4 4 0 0 0 5 5l-9.5 9.5a2.1 2.1 0 0 1-3-3L17 8"/></symbol><symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v2H9zM9 11h6M9 15h6"/></symbol><symbol id="i-ask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10.5 9.5a1.5 1.5 0 1 1 2 1.4c-.6.3-1 .7-1 1.3M12 14.3v.01"/></symbol><symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></symbol><symbol id="i-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol><symbol id="i-newdoc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15h6"/></symbol><symbol id="i-sitemap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol><symbol id="i-filecheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></symbol><symbol id="i-chl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></symbol><symbol id="i-chr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7l5 5-5 5M13 7l5 5-5 5"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.01"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></symbol></defs></svg>
+
+<div class="app launch" id="app">
+<header class="topbar" role="banner">
+  <a class="brand" href="#home" title="Home"><span class="shield-wrap is-red" id="shieldWrap"><svg id="apaiShield" class="apai-shield is-red" viewBox="0 0 48 56" width="40" height="46" role="img" aria-label="No client document audited yet">
+    <title>No client document audited yet</title>
+    <defs>
+      <linearGradient id="shRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#dfe5ec"/><stop offset="1" stop-color="#8f9bab"/></linearGradient>
+      <clipPath id="shLeft"><rect x="0" y="0" width="24" height="56"/></clipPath>
+    </defs>
+    <path d="M24 2 L44 9.5 V27 C44 41.5 35 50.5 24 54.5 C13 50.5 4 41.5 4 27 V9.5 Z" fill="url(#shRim)"/>
+    <path class="sh-edge" d="M24 2 L44 9.5 V27 C44 41.5 35 50.5 24 54.5 C13 50.5 4 41.5 4 27 V9.5 Z"/>
+    <path class="sh-dark" d="M24 7 L39.5 12.8 V27 C39.5 38.6 32.4 46.2 24 49.6 C15.6 46.2 8.5 38.6 8.5 27 V12.8 Z"/>
+    <path class="sh-light" clip-path="url(#shLeft)" d="M24 7 L39.5 12.8 V27 C39.5 38.6 32.4 46.2 24 49.6 C15.6 46.2 8.5 38.6 8.5 27 V12.8 Z"/>
+    <path d="M24 7 L39.5 12.8 V16 L24 10.3 L8.5 16 V12.8 Z" fill="#ffffff" opacity=".22"/>
+    <g class="sh-alert"><path d="M24 17 V30" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="37" r="2.4" fill="#fff"/></g>
+    <path class="sh-tick" d="M15.5 28.5 L21.5 34.5 L33 21.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span>
+    <div class="bb-name"><h1 class="bb-word">APAI</h1><span class="bb-tag" title="APAI v70">A second pair of eyes on every advice document</span></div>
+  </a>
+  <div class="crumb" id="crumb"></div>
+  <span class="badge verdictb" id="verdictBadge" hidden></span>
+  <span class="bb-badge" id="bbBadge" title="Documents are read and checked in this browser; nothing is uploaded"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.3 7V5.2a2.7 2.7 0 0 1 5.4 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="bbBadgeText">On this device</span></span>
+  <button class="tbpill" id="clearAllBtn" type="button" title="Remove every document, result and draft from this browser">Clear all data</button>
+  <button id="themeToggle" class="theme-pill" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch between light and dark mode"><span class="tp-icon tp-sun" aria-hidden="true">☀</span><span class="tp-icon tp-moon" aria-hidden="true">☾</span><span class="tp-knob" aria-hidden="true"></span></button>
+  <div class="hidden"><button type="button" class="bb-gear" id="bbGear" aria-haspopup="menu" aria-expanded="false" aria-controls="bbMenu" tabindex="-1"></button><div class="bb-menu" id="bbMenu" role="menu"></div><button class="btn" id="openAudit">Audit</button><button class="btn" id="libBtn">Add knowledge</button><button class="btn" id="openSettings">Rates &amp; settings</button></div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Workflow">
+  <button type="button" class="rail-tg" id="railTg" aria-expanded="true" aria-label="Minimise the side panel" title="Minimise the side panel"><svg class="ico" aria-hidden="true"><use href="#i-chl"/></svg><span class="rt">Minimise</span></button>
+  <div class="set set-review">
+  <div class="lbl">Review workflow</div>
+  <a class="mod" href="#sources" data-page="sources"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-files"/></svg></span><span class="t">Source documents<small data-small="sources">fact find, request, statements</small></span></a>
+  <a class="mod" href="#final-soa" data-page="final-soa"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="t">Final SOA / ROA<small data-small="final-soa">the document to audit</small></span></a>
+  <a class="mod" href="#audit" data-page="audit"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="t">Audit<small data-small="audit">not scanned yet</small></span></a>
+  <a class="mod" href="#strategies" data-page="strategies"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><span class="t">Strategies<small data-small="strategies"></small></span></a>
+  <a class="mod" href="#drafting" data-page="drafting"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></span><span class="t">Drafting<small data-small="drafting"></small></span></a>
+  <a class="mod" href="#remediation" data-page="remediation"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="t">Remediation<small data-small="remediation">not run</small></span></a>
+  <a class="mod" href="#report" data-page="report"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg></span><span class="t">Report<small data-small="report">audit report · file note</small></span></a>
+  <div class="lbl">Generate</div>
+  <a class="mod" href="#generate" data-page="generate"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-newdoc"/></svg></span><span class="t">Generate an SOA / ROA<small data-small="generate">from the source documents</small></span></a>
+  </div>
+  <div class="set set-gen" hidden>
+  <div class="lbl">Generate workflow</div>
+  <a class="mod" href="#sources" data-page="sources"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-files"/></svg></span><span class="t">Source documents<small data-small="sources2">fact find, request, statements</small></span></a>
+  <a class="mod" href="#queries" data-page="queries"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg></span><span class="t">Adviser queries<small data-qsmall>missing facts, conflicts</small></span></a>
+  <a class="mod" href="#generate" data-gstep="intake"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg></span><span class="t">Instructions<small data-gsmall="intake">adviser's instructions</small></span></a>
+  <a class="mod" href="#generate" data-gstep="map"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-sitemap"/></svg></span><span class="t">Strategy map<small data-gsmall="map">one row per recommendation</small></span></a>
+  <a class="mod" href="#generate" data-gstep="draft"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></span><span class="t">Draft<small data-gsmall="draft">RG 175 sections</small></span></a>
+  <a class="mod" href="#generate" data-gstep="output"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-filecheck"/></svg></span><span class="t">Output &amp; review<small data-gsmall="output">Word file · audit it</small></span></a>
+  <div class="lbl">Switch</div>
+  <a class="mod" href="#final-soa" data-page="final-soa"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><span class="t">Review an SOA / ROA<small>audit a finished document</small></span></a>
+  </div>
+  <div class="lbl">Reference</div>
+  <a class="mod" href="#templates" data-page="templates"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg></span><span class="t">Templates<small data-small="templates">practices · advisers · SOA, fact find, ADW</small></span></a>
+  <a class="mod" href="#knowledge" data-page="knowledge"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span class="t">Knowledge<small>library · ask APAI</small></span></a>
+  <a class="mod" href="#checklist" data-page="checklist"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-checks"/></svg></span><span class="t">RG 175 checklist<small data-small="checklist"></small></span></a>
+  <div class="bottom">
+    <span class="privacy" id="privacy" role="status"></span>
+    <a class="mod" href="#rates" data-page="rates"><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="t">Rates &amp; settings<small>caps · policy · External AI</small></span></a>
+  </div>
+</nav>
+
+<main class="stage" id="stage">
+  <div class="ratestrip"><div id="rateBar" class="rateitems">Loading rates…</div></div>
+  <div class="winbox">
+  <section class="win" data-page="home">
+    <div class="hero">
+      <div>
+        <span class="tag law">Corporations Act Pt 7.7 and 7.7A · ASIC RG 175 · current-year ATO caps</span>
+        <h1 style="margin-top:12px">What would you like to do?</h1>
+        <p class="lead">Review a finished SOA or ROA against the rules and the client's own documents, or build a first draft from the source documents and the adviser's instructions.</p>
+        <div class="chips"><span class="tag">111 rules</span><span class="tag">Runs on this device</span><span class="tag">External AI optional</span><span class="tag">Audit report = file note</span></div>
+      </div>
+      <div class="doors">
+        <a class="door" href="#sources"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="34" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 18h18M18 26h18M18 34h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="41" r="10" fill="var(--panel)" stroke="var(--teal)" stroke-width="3.5"/><path d="M50.5 48.5 58 56" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/><path d="M38.5 41l3 3 6-6" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Review an SOA / ROA</b><small>Audit a finished document, review strategies, draft gap wording, print the file note</small></a>
+        <a class="door" href="#generate"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="34" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 18h18M20 26h14M20 34h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M36 50 54 32l6 6-18 18h-6z" fill="var(--orange)" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round"/><path d="M50 36l6 6" stroke="var(--panel)" stroke-width="2"/><path d="M8 54c4-6 10-6 14 0" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/></svg><b>Generate an SOA / ROA</b><small>Build a draft from the fact find and the adviser's instructions, then audit it</small></a>
+      </div>
+    </div>
+  </section>
+  <section class="win" data-page="generate" id="genWin"><div class="pg-h"><h1>Generate an SOA / ROA</h1><p class="lead">Loading…</p></div></section>
+  
+<section class="win" data-page="queries" id="queriesWin">
+  <div class="pg-h"><h1>Adviser queries</h1><p class="lead">What the source documents do not say, where they disagree, and what looks out of date. Send these to the adviser, record the answers, and they join the source documents as adviser-confirmed facts.</p></div>
+  <div id="qBody"></div>
+</section>
+<section class="win" data-page="sources">
+  <div class="pg-h"><h1>Source documents</h1><p class="lead">Upload the fact find, risk profile, advice request and statements. The final SOA is checked against these facts, and a generated SOA is built from them. Files stay in this browser.</p></div>
+  <div class="subtabs" role="tablist"><button class="on" data-tab="work" role="tab">Work</button><button data-tab="local" role="tab"><span class="d"></span>Summary · On this device</button><button data-tab="ext" role="tab"><span class="d ext"></span>Summary · External AI</button></div>
+  <div class="tab on pagebody" data-tab="work"><section class="card" id="srcCard" data-ckey="src">
+      <div class="card-h">
+        <div>
+          <h2><button class="ctl" data-collapse aria-expanded="true"><span class="chev" aria-hidden="true"></span><span>Step 1: Client source documents</span></button></h2>
+          <p class="cnote"></p>
+          <p class="desc">Upload the fact find, risk profile questionnaire, SOA request or advice brief, and supporting statements (Word, PDF or text). The SOA is then checked against these facts. Files stay in this browser and are cleared when the page is closed.</p>
+          <button type="button" class="dropstrip" data-browse="srcInput"><span class="ds-icon" aria-hidden="true">⤓</span><span><b>Drag and drop the fact find, SOA request and statements here</b>, or click to browse. Word, PDF or text; several files at once.</span></button>
+        </div>
+        <div class="actions">
+          <label class="btn primary" for="srcInput">Upload source documents</label>
+          <input type="file" id="srcInput" multiple accept=".docx,.pdf,.txt,.md,.csv,.png,.jpg,.jpeg,.webp,.gif,.bmp" class="hidden">
+          <button class="btn" id="srcAi">Extract facts with External AI</button>
+          <button class="btn utility" id="srcSample">Load sample fact find &amp; request</button>
+          <button class="btn utility" id="srcClear">Clear all</button>
+        </div>
+      </div>
+      <div class="card-b" id="srcBody"></div>
+    </section></div>
+  <div class="tab pagebody" data-tab="local"><section class="card"><div class="card-h"><div><h2>Summary · On this device</h2><p class="desc">Built by rules from what is loaded. No network.</p></div></div><div class="card-b" id="sum-local-sources"></div></section></div>
+  <div class="tab pagebody" data-tab="ext"><section class="card"><div class="card-h"><div><h2>Summary · External AI</h2><p class="desc">One request to the external AI, written from the same data. An opinion to check, never sign-off.</p></div><div class="actions"><button class="btn primary" data-extsum="sources">Write summary with External AI</button></div></div><div class="card-b" id="sum-ext-sources"><p class="note">Not written yet.</p></div></section></div>
+</section>
+  
+<section class="win" data-page="final-soa">
+  <div class="pg-h"><h1>Final SOA / ROA</h1><p class="lead">The document to be audited. Word (.docx) gives page numbers, headers and footers, and allows a remediated Word file. PDF and text also work.</p></div>
+  <div class="subtabs" role="tablist"><button class="on" data-tab="work" role="tab">Work</button><button data-tab="local" role="tab"><span class="d"></span>Summary · On this device</button><button data-tab="ext" role="tab"><span class="d ext"></span>Summary · External AI</button></div>
+  <div class="tab on pagebody" data-tab="work"><section class="card" id="soaCard" data-ckey="soa">
+      <div class="card-h">
+        <div>
+          <h2><button class="ctl" data-collapse aria-expanded="true"><span class="chev" aria-hidden="true"></span><span>Step 2: Final SOA / ROA to audit</span></button></h2>
+          <p class="cnote"></p>
+          <p class="desc">Upload the original SOA or ROA. Word (.docx) gives page numbers, headers and footers, and lets APAI produce a remediated Word file. PDF and text also work.</p>
+          <button type="button" class="dropstrip" data-browse="soaDirect"><span class="ds-icon" aria-hidden="true">⤓</span><span><b>Drag and drop the SOA or ROA here</b>, or click to browse. Word (.docx) is best; PDF or text also work.</span></button>
+        </div>
+        <div class="actions">
+          <label class="btn primary" for="soaDirect">Upload SOA / ROA</label>
+          <input type="file" id="soaDirect" accept=".docx,.pdf,.txt,.md" class="hidden">
+          <button class="btn" id="soaPaste">Paste text instead</button>
+          <button class="btn" id="soaAiExtract">Extract SOA data with External AI</button>
+          <button class="btn" id="soaCrossCheck" disabled>Cross-check SOA data</button>
+          <button class="btn primary" id="soaRunScan">Run scan now</button>
+        </div>
+      </div>
+      <div class="card-b" id="soaBody"></div>
+      <div class="card-b" id="soaDataPanel"></div>
+    </section></div>
+  <div class="tab pagebody" data-tab="local"><section class="card"><div class="card-h"><div><h2>Summary · On this device</h2><p class="desc">Built by rules from what is loaded. No network.</p></div></div><div class="card-b" id="sum-local-final-soa"></div></section></div>
+  <div class="tab pagebody" data-tab="ext"><section class="card"><div class="card-h"><div><h2>Summary · External AI</h2><p class="desc">One request to the external AI, written from the same data. An opinion to check, never sign-off.</p></div><div class="actions"><button class="btn primary" data-extsum="final-soa">Write summary with External AI</button></div></div><div class="card-b" id="sum-ext-final-soa"><p class="note">Not written yet.</p></div></section></div>
+</section>
+  
+<section class="win" data-page="audit">
+  <div class="pg-h"><h1>Audit</h1><p class="lead">The final SOA checked against 111 rules, the RG 175 content list and the client facts. The shield stays red until the scan has run.</p></div>
+  <div class="subtabs" role="tablist"><button class="on" data-tab="work" role="tab">Findings</button><button data-tab="local" role="tab"><span class="d"></span>Summary · On this device</button><button data-tab="ext" role="tab"><span class="d ext"></span>Summary · External AI</button></div>
+  <div class="tab on pagebody" data-tab="work"><section id="verdict" class="verdict" aria-live="polite"></section><section class="card">
+      <div class="card-h">
+        <div>
+          <h2 id="logTitle">Audit log</h2>
+          <p id="logSub"></p>
+          <p id="aiStatus" class="live"></p>
+          <div id="aiProg"></div>
+        </div>
+        <div class="filters">
+          <button class="btn" id="aiReview">Ask External AI about ambiguous findings</button>
+          <button class="btn" id="aiTriage" title="Reviews minor language, spelling and repeat findings in batches of 12 so only the real ones stay on the list">Triage minor findings</button>
+          <button class="btn utility" id="logExpand">Show all</button>
+          <label>Show
+            <select id="groupFilter">
+              <option value="ALL">All findings</option>
+              <option value="COMPLIANCE">Compliance only</option>
+              <option value="LANGUAGE">Language &amp; drafting only</option>
+            </select>
+          </label>
+          <label>Severity
+            <select id="filter">
+              <option value="ALL">All</option>
+              <option value="CRIT_MAJOR">Critical and major</option>
+              <option value="Critical Breach">Critical breach</option>
+              <option value="Major Issue">Major issue</option>
+              <option value="Moderate Issue">Moderate issue</option>
+              <option value="Minor Issue">Minor issue</option>
+              <option value="Boilerplate">Boilerplates and placeholders</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="scroll" id="logBody"></div>
+      <div id="dismissedBody"></div>
+      <div id="precisionBody"></div>
+    </section></div>
+  <div class="tab pagebody" data-tab="local"><section class="card" data-ckey="scope">
+      <div class="card-h">
+        <div>
+          <h2><button class="ctl" data-collapse aria-expanded="true"><span class="chev" aria-hidden="true"></span><span>What this document contains</span></button></h2>
+          <p class="scope-head" id="scopeHead"></p>
+          <p class="cnote"></p>
+          <p class="desc" id="scopeSub">Checks only run for sections found in the document. Anything not present is skipped, not reported as an error.</p>
+        </div>
+        
+      </div>
+      <div class="card-b"><div class="scope" id="scope"></div></div>
+    </section><section class="card"><div class="card-h"><div><h2>Summary · On this device</h2><p class="desc">Built by rules from what is loaded. No network.</p></div></div><div class="card-b" id="sum-local-audit"></div></section></div>
+  <div class="tab pagebody" data-tab="ext"><section class="card"><div class="card-h"><div><h2>Summary · External AI</h2><p class="desc">One request to the external AI, written from the same data. An opinion to check, never sign-off.</p></div><div class="actions"><button class="btn primary" data-extsum="audit">Write summary with External AI</button></div></div><div class="card-b" id="sum-ext-audit"><p class="note">Not written yet.</p></div></section></div>
+</section>
+  
+<section class="win" data-page="strategies">
+  <div class="pg-h"><h1>Strategy suitability review</h1><p class="lead">Each recommendation is checked for benefits, disadvantages, costs, alternatives and the client goal it meets. External AI reviews run in tranches of strategies, at most 4 requests per tranche.</p></div>
+  <div class="subtabs" role="tablist"><button class="on" data-tab="work" role="tab">Work</button><button data-tab="local" role="tab"><span class="d"></span>Summary · On this device</button><button data-tab="ext" role="tab"><span class="d ext"></span>Summary · External AI</button></div>
+  <div class="tab on pagebody" data-tab="work"><section class="card" id="stratCard" data-ckey="strat">
+      <div class="card-h">
+        <div>
+          <h2><button class="ctl" data-collapse aria-expanded="true"><span class="chev" aria-hidden="true"></span><span>Step 4: Strategy suitability review (best interests duty)</span></button></h2>
+          <p class="cnote"></p>
+          <p class="desc">Each recommendation in the SOA is checked for an explanation of its benefits, disadvantages, costs, alternatives and the client goal it meets. The External AI can then assess each strategy against the client's facts, the current rates and your reference library, and you can discuss it.</p>
+          <p class="live" id="stratStatus"></p>
+          <div id="stratProg"></div>
+          <div id="stratNext"></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="stratRun">Review strategies with External AI</button><button class="btn" id="stratDeep" title="Slower: a planner chooses checks, an executor works through them in steps, and a critic must confirm each concern against quotes from the document">Deep review (plan, execute, critique)</button></div>
+      </div>
+      <div class="card-b" id="stratBody"></div>
+    </section></div>
+  <div class="tab pagebody" data-tab="local"><section class="card"><div class="card-h"><div><h2>Summary · On this device</h2><p class="desc">Built by rules from what is loaded. No network.</p></div></div><div class="card-b" id="sum-local-strategies"></div></section></div>
+  <div class="tab pagebody" data-tab="ext"><section class="card"><div class="card-h"><div><h2>Summary · External AI</h2><p class="desc">One request to the external AI, written from the same data. An opinion to check, never sign-off.</p></div><div class="actions"><button class="btn primary" data-extsum="strategies">Write summary with External AI</button></div></div><div class="card-b" id="sum-ext-strategies"><p class="note">Not written yet.</p></div></section></div>
+</section>
+  
+<section class="win" data-page="drafting">
+  <div class="pg-h"><h1>Drafting assistant</h1><p class="lead">Supporting wording for each recommendation from vetted sentences and the current rates. Anything that needs the adviser is marked [TBC].</p></div>
+  <div class="subtabs" role="tablist"><button class="on" data-tab="work" role="tab">Work</button><button data-tab="local" role="tab"><span class="d"></span>Summary · On this device</button><button data-tab="ext" role="tab"><span class="d ext"></span>Summary · External AI</button></div>
+  <div class="tab on pagebody" data-tab="work"><section class="card" id="draftCard" data-ckey="draft">
+      <div class="card-h">
+        <div>
+          <h2><button class="ctl" data-collapse aria-expanded="true"><span class="chev" aria-hidden="true"></span><span>Step 5: Drafting assistant</span></button></h2>
+          <p class="cnote"></p>
+          <p class="desc">Drafts SOA wording that supports each recommendation: why it is recommended, benefits, risks, costs, alternatives and, for rollovers, what is given up. Caps and thresholds come from the current rates table; anything that needs the adviser is marked [TBC: …]. Each draft is checked for grammar, spelling, absolute wording and unverified figures.</p>
+          <p class="live" id="draftStatus"></p>
+          <div id="draftProg"></div>
+          <div id="draftNext"></div>
+          <label class="live desc"><input type="checkbox" id="draftOnlyMissing"> Only draft what the SOA is missing</label>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="draftAllBtn">Draft wording for all recommendations</button>
+          <button class="btn primary" id="draftInsertAll">Insert all drafts into working copy</button>
+          <button class="btn" id="draftCopyAll">Copy all drafts for Word</button>
+          <button class="btn" id="draftDownload">Download working copy (.txt)</button>
+          <button class="btn utility" id="draftUndo">Undo last insert</button>
+        </div>
+      </div>
+      <div class="card-b" id="draftBody"></div>
+    </section></div>
+  <div class="tab pagebody" data-tab="local"><section class="card"><div class="card-h"><div><h2>Summary · On this device</h2><p class="desc">Built by rules from what is loaded. No network.</p></div></div><div class="card-b" id="sum-local-drafting"></div></section></div>
+  <div class="tab pagebody" data-tab="ext"><section class="card"><div class="card-h"><div><h2>Summary · External AI</h2><p class="desc">One request to the external AI, written from the same data. An opinion to check, never sign-off.</p></div><div class="actions"><button class="btn primary" data-extsum="drafting">Write summary with External AI</button></div></div><div class="card-b" id="sum-ext-drafting"><p class="note">Not written yet.</p></div></section></div>
+</section>
+  
+<section class="win" data-page="remediation">
+  <div class="pg-h"><h1>Simulated remediation</h1><p class="lead">Safe fixes are applied to a copy of the final SOA and the copy is re-scanned. Review every change before relying on it.</p></div>
+  <div class="subtabs" role="tablist"><button class="on" data-tab="work" role="tab">Work</button><button data-tab="local" role="tab"><span class="d"></span>Summary · On this device</button><button data-tab="ext" role="tab"><span class="d ext"></span>Summary · External AI</button></div>
+  <div class="tab on pagebody" data-tab="work"><section class="card"><div class="card-h"><div><h2>Run the simulation</h2><p class="desc">Nothing changes in the original until you apply the fixes to the working copy.</p></div><div class="actions"><button class="btn primary" id="toggleRemediate" aria-pressed="false">Simulate remediated SOA</button></div></div></section><section class="card hidden" id="remCard" data-ckey="rem">
+      <div class="card-h">
+        <div>
+          <h2><button class="ctl" data-collapse aria-expanded="true"><span class="chev" aria-hidden="true"></span><span>Simulated remediation</span></button></h2>
+          <p class="cnote"></p>
+          <p class="desc">Each fix below was applied to a copy of the text, and the copy was re-scanned. Most serious first. Review every change before relying on it.</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="loadRem">Apply fixes to working copy</button>
+          <button class="btn" id="copyRem">Copy remediated text</button>
+        </div>
+      </div>
+      <div class="card-b" id="remDocs" style="padding-bottom:0"></div>
+      <div class="card-b" id="remBody"></div>
+    </section></div>
+  <div class="tab pagebody" data-tab="local"><section class="card"><div class="card-h"><div><h2>Summary · On this device</h2><p class="desc">Built by rules from what is loaded. No network.</p></div></div><div class="card-b" id="sum-local-remediation"></div></section></div>
+  <div class="tab pagebody" data-tab="ext"><section class="card"><div class="card-h"><div><h2>Summary · External AI</h2><p class="desc">One request to the external AI, written from the same data. An opinion to check, never sign-off.</p></div><div class="actions"><button class="btn primary" data-extsum="remediation">Write summary with External AI</button></div></div><div class="card-b" id="sum-ext-remediation"><p class="note">Not written yet.</p></div></section></div>
+</section>
+  
+<section class="win" data-page="report">
+  <div class="pg-h"><h1>Audit report</h1><p class="lead">The file note for the client file: checks run, rates used, every open finding, every dismissal with its reason, External AI use, and a reviewer sign-off.</p></div>
+  <div class="subtabs" role="tablist"><button class="on" data-tab="work" role="tab">Work</button><button data-tab="local" role="tab"><span class="d"></span>Summary · On this device</button><button data-tab="ext" role="tab"><span class="d ext"></span>Summary · External AI</button></div>
+  <div class="tab on pagebody" data-tab="work"><section class="card"><div class="card-h"><div><h2>Print or save</h2><p class="desc">Opens the print dialog; choose "Save as PDF" to file it. The working copy with inserted drafts can be downloaded from the Drafting page.</p></div><div class="actions"><button class="btn primary" id="printNote" title="The audit report is the file note for the client file">Print APAI audit report</button></div></div><div class="card-b"><p class="note">Automated checks support, and do not replace, a paraplanner or compliance review. Rules and checks run in this browser; with External AI off, nothing leaves this computer.</p></div></section></div>
+  <div class="tab pagebody" data-tab="local"><section class="card"><div class="card-h"><div><h2>Summary · On this device</h2><p class="desc">Built by rules from what is loaded. No network.</p></div></div><div class="card-b" id="sum-local-report"></div></section></div>
+  <div class="tab pagebody" data-tab="ext"><section class="card"><div class="card-h"><div><h2>Summary · External AI</h2><p class="desc">One request to the external AI, written from the same data. An opinion to check, never sign-off.</p></div><div class="actions"><button class="btn primary" data-extsum="report">Write summary with External AI</button></div></div><div class="card-b" id="sum-ext-report"><p class="note">Not written yet.</p></div></section></div>
+</section>
+  <section class="win" data-page="checklist"><div class="pg-h"><h1>RG 175 content checklist</h1><p class="lead">Required disclosures matched by keyword. Confirm each item in the document.</p></div><div class="pagebody"><section class="card" id="checkCard" data-ckey="check">
+      <div class="card-h">
+        <div>
+          <h2><button class="ctl" data-collapse aria-expanded="true"><span class="chev" aria-hidden="true"></span><span id="checkTitle">RG 175 content checklist</span></button></h2>
+          <p class="cnote"></p>
+          <p class="desc">Checks that required disclosures are present. Wording is matched by keyword, so confirm each item in the document.</p>
+        </div>
+        
+      </div>
+      <div class="card-b"><div class="checks" id="checks"></div></div>
+    </section></div></section>
+  <section class="win" data-page="templates" id="tplHubWin" aria-labelledby="tplHubTitle">
+  <div class="dlg-h">
+    <h2 id="tplHubTitle">Templates, practices and advisers</h2>
+    <button class="btn" data-close>Close</button>
+  </div>
+  <div class="dlg-b">
+    <p class="note">Keep everything a practice needs in one place: the SOA template, fact find, advice development worksheet, advice summary, licensee pack, logo, ABN, AFSL and each adviser's AR number. Drop all the files at once. APAI sorts them, reads the headings, cover letter, fonts, spacing and tables, and fills in whatever it already finds so nothing is typed twice. Export the practice as a ZIP or JSON and import it later to plug and play.</p>
+    <div class="callout know" style="margin-top:10px"><b class="h">Client privacy</b><p>Only the structure, the fixed wording and the practice's own details are kept. Client names, amounts and contact details found in a completed SOA are left out, and exports never contain client information or API keys.</p></div>
+    <div id="tplHubDrop"><button type="button" class="dropstrip" data-browse="tplHubInput"><span class="ds-icon" aria-hidden="true">⤓</span><span><b>Drag and drop all your template files here</b>, or click to browse. Word, PDF, JSON, ZIP, PNG or JPG; several files at once.</span></button></div>
+    <input type="file" id="tplHubInput" multiple accept=".docx,.pdf,.json,.zip,.png,.jpg,.jpeg" class="hidden">
+    <p class="live" id="tplHubMsg" role="status" style="margin:8px 0"></p>
+    <div id="tplHubBody"></div>
+  </div>
+  </section>
+
+  <section class="win" data-page="knowledge" id="libDlg" aria-labelledby="libDlgTitle">
+  <div class="dlg-h">
+    <h2 id="libDlgTitle">Add to APAI knowledge</h2>
+    <button class="btn" data-close>Close</button>
+  </div>
+  <div class="dlg-b">
+    <p class="note">APAI already ships with built-in paraplanning and compliance knowledge, so there is nothing you need to add. Use this only for your own material: ATO notes, licensee policies or product rules (.txt, .md, .docx or .pdf). Your files are split into short passages, saved only in this browser, and used alongside the built-in knowledge. Where your file is newer or says something different, yours takes priority. Uploading a file with the same name replaces the old version.</p>
+    <button type="button" class="dropstrip" data-browse="libInput"><span class="ds-icon" aria-hidden="true">⤓</span><span><b>Drag and drop your own files here</b>, or click to browse. .txt, .md, Word or PDF; several files at once.</span></button>
+    <div class="actions">
+      <label class="btn primary" for="libInput">Add my files</label>
+      <input type="file" id="libInput" multiple accept=".txt,.md,.docx,.pdf,.csv" class="hidden">
+      <label class="live"><input type="checkbox" id="libOn"> Use APAI knowledge and my files in External AI reviews</label>
+    </div>
+    <div id="memBody" style="margin-top:12px"></div>
+    <p class="live" id="libStore"></p>
+    <fieldset>
+      <legend>Ask APAI</legend>
+      <div class="actions">
+        <input type="text" id="libQ" placeholder="e.g. What is the concessional cap and who can use carry-forward?" style="flex:1;min-width:260px" aria-label="Question">
+        <button class="btn" id="libSearchBtn">Search knowledge</button>
+        <button class="btn primary" id="libAskBtn">Answer with External AI</button>
+      </div>
+    </fieldset>
+    <div id="libBody" class="srcgrid"></div>
+  </div>
+</section>
+  <section class="win" data-page="rates" id="settingsDlg" aria-labelledby="settingsDlgTitle">
+  <div class="dlg-h">
+    <h2 id="settingsDlgTitle">Rates &amp; settings</h2>
+    <button class="btn" data-close>Close</button>
+  </div>
+  <div class="dlg-b">
+    <fieldset>
+      <legend>Statutory rates for the current FY</legend>
+      <p class="note" id="rateDetail"></p>
+      <div class="grid2" style="margin-top:10px">
+        <label class="f">Concessional cap override ($)<input type="number" id="ccOverride" min="0" step="500" placeholder="Use fetched value"></label>
+        <label class="f">Non-concessional cap override ($)<input type="number" id="nccOverride" min="0" step="500" placeholder="Use fetched value"></label>
+        <label class="f">SG rate override (%)<input type="number" id="sgOverride" min="0" step="0.5" placeholder="Use table value"></label>
+        <label class="f">Transfer balance cap override ($)<input type="number" id="tbcOverride" min="0" step="100000" placeholder="Use table value"></label>
+      </div>
+      <div class="actions" style="margin-top:10px"><button class="btn utility" id="refreshRates">Re-fetch from ATO now</button></div>
+    </fieldset>
+    <fieldset>
+      <legend>Licensee policy settings</legend>
+      <div class="grid2">
+        <label class="f">Allowed variance from the risk profile (± growth %)<input type="number" id="riskTol" min="0" step="1" title="A portfolio within this many percentage points of the risk profile's growth target is not flagged. Default 15."></label>
+        <label class="f">Allocation rounding tolerance (%)<input type="number" id="allocTol" min="0" step="0.1"></label>
+        <label class="f">Flag sentences longer than (words)<input type="number" id="longSentence" min="15" step="5"></label>
+      </div>
+      <p class="note" style="margin-top:10px">Growth-asset share per risk profile. Used when the SOA names a profile without stating its split, and to estimate diversified funds named after a profile.</p>
+      <div class="grid2" id="profileInputs" style="margin-top:8px"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Appearance</legend>
+      <label class="live"><input type="checkbox" id="fxLow"> Reduce visual effects (no blur or animation; smoother on laptops without a graphics card)</label>
+      <p class="note fxstatus" id="fxStatus"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Identity and spelling</legend>
+      <div class="grid2">
+        <label class="f">Practice people: advisers, paraplanners, staff (comma-separated)<input type="text" id="practicePeople" placeholder="e.g. Sarah Nguyen, Michael Chen"></label>
+        <label class="f">Other names and words to ignore (comma-separated)<input type="text" id="ignoreNames" placeholder="e.g. Hostplus, Morgan Stanley"></label>
+        <label class="f"><span><input type="checkbox" id="spellOn"> Download a dictionary and check spelling</span></label>
+      </div>
+      <p class="note" style="margin-top:8px">Names in the header, footer and cover letter (pages 1–2) are recognised as your practice when they sit next to a title, AR or AFSL number, contact details, your company name or a sign-off. A name after "Prepared for", "Client" or "Dear" is always checked as the client's.</p>
+      <p class="note" style="margin-top:8px">Only words the dictionary can confidently correct are flagged. Capitalised names, contractions and terms used three or more times are never flagged.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Auto-fix policy</legend>
+      <details id="autofixPanel">
+        <summary><span id="autofixCount">Rules</span> — click to show the rules</summary>
+        <p class="note" style="margin-top:8px">The tool never rescales holdings or invents figures. Typographic fixes are on by default; any rule that changes a name, date, fee or figure is off until you switch it on here. Rules marked "never" in the catalogue below are only ever listed for a person to fix.</p>
+        <div class="actions" style="margin-top:8px"><button type="button" class="btn utility" id="autofixAll">Enable all</button><button type="button" class="btn utility" id="autofixNone">Disable all</button><button type="button" class="btn utility" id="autofixReset">Reset to defaults</button><span class="note">Enable all lets every fact-changing rule rewrite the simulated copy only; the original is never changed until you load the remediated text. Choices apply when you save settings.</span></div>
+        <div id="rulePolicy" style="margin-top:8px"></div>
+      </details>
+    </fieldset>
+    <fieldset>
+      <legend>Licensee rule pack</legend>
+      <p class="note">One JSON file holds your licensee's rates, risk-profile splits, approved product list, template heading names and per-rule overrides (switch a rule off, change its severity or confidence). Load it once and every audit uses it.</p>
+      <div class="actions" style="margin-top:8px">
+        <label class="btn" for="packImport">Load a pack</label><input type="file" id="packImport" accept=".json,application/json" class="hidden">
+        <button type="button" class="btn" id="packTemplate">Download a template from current settings</button>
+        <button type="button" class="btn" id="packClear">Remove pack</button>
+        <span class="live" id="packMsg"></span>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>What this tool checks</legend>
+      <details><summary>Rules catalogue (id, severity, confidence, auto-fix, legal reference)</summary><div id="rulesCatalogue" style="margin-top:8px;overflow:auto;max-height:340px"></div></details>
+    </fieldset>
+    <fieldset>
+      <legend>Learned rules ("Not an issue")</legend>
+      <p class="note">Created when you mark a finding as not an issue. Each rule only suppresses that check for that exact text or section.</p>
+      <div id="fbRulesZone"><div id="fbRules" style="margin-top:8px"></div>
+        <button type="button" class="dropstrip" data-browse="fbImport"><span class="ds-icon" aria-hidden="true">⤓</span><span><b>Drag and drop a colleague's APAI rules file here</b>, or click to browse. .json file exported from APAI.</span></button></div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn" id="fbExport">Export rules and lists</button>
+        <label class="btn" for="fbImport">Import from a colleague</label>
+        <input type="file" id="fbImport" accept=".json,application/json" class="hidden">
+        <span class="live" id="fbMsg"></span>
+      </div>
+    </fieldset>
+    <fieldset id="tplHubPointer"><legend>Templates, practices and advisers</legend><p class="note">The SOA template, practice details, logo and advisers now live in one place.</p><div class="actions"><a class="btn primary" href="#templates">Open Templates</a></div></fieldset>
+    <fieldset id="tplCard" hidden>
+      <legend>Learn a template</legend>
+      <div id="tplBody"></div>
+    </fieldset>
+    <fieldset id="pracCard" hidden>
+      <legend>Practice details and logo</legend>
+      <div id="pracBody"></div>
+    </fieldset>
+    <fieldset id="altCard">
+      <legend>Alternative products</legend>
+      <details id="altDet"><summary class="btn" id="altSum" style="display:inline-block;cursor:pointer">Show alternative products</summary>
+      <div id="altBody" style="margin-top:8px"></div></details>
+    </fieldset>
+    <fieldset>
+      <legend>External AI or Local AI (optional)</legend>
+      <details class="more"><summary>How Local AI and External AI work</summary><p class="note"><b>Local AI</b> runs a model on this computer (Ollama or LM Studio) so nothing leaves the machine and there are no request allowances; when an external key hits its rate limit, switch the provider here and carry on. Only a localhost address is accepted. Ollama must allow this page: start it with <code>OLLAMA_ORIGINS=*</code> (LM Studio: turn on CORS). <b>External AI</b> uses an external AI provider through your own API key. When you run an AI step, the text of the document is sent to the provider over the internet (Provider A only: the knowledge text too, when you build the index; Provider B uses keyword search for the knowledge library). Use a paid-tier key, because free tiers may allow the provider to use submitted content to improve its products. Check your licensee's policy and the Privacy Act (APP 6 and APP 8) before using real client documents. Your key is kept in this browser only.</p></details>
+      <div class="sgroup"><h4>Connection</h4><div class="grid2">
+        <label class="f">Provider
+          <select id="aiProvider">
+            <option value="off">Off (nothing is sent anywhere)</option>
+            <option value="gemini">External AI – Provider A (default)</option>
+            <option value="claude">External AI – Provider B</option>
+            <option value="ollama">Local AI – Ollama on this computer (free, no rate limits)</option>
+            <option value="openai">Local AI – LM Studio or other OpenAI-compatible server on this computer</option>
+          </select></label>
+        <label class="f">Local AI server address (localhost only)<input type="text" id="aiUrl" placeholder="http://localhost:11434" spellcheck="false"></label>
+        <label class="f">Provider A API key<input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="Paste the key"></label>
+        <label class="f">Provider B API key<input type="password" id="claudeKey" autocomplete="off" spellcheck="false" placeholder="Paste the key"></label>
+      </div></div>
+      <div class="sgroup"><h4>Models</h4><div class="grid2">
+        <label class="f">Model for fact extraction and checks<span class="combo"><input type="text" id="aiModel" placeholder="Click the arrow to choose, or type a model name" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><button type="button" class="combo-btn" aria-label="Show the list of models" tabindex="-1">▾</button><div class="combo-list" role="listbox" hidden></div></span></label>
+        <label class="f">Reasoning model for strategy review, drafting and summaries (blank = same model)<span class="combo"><input type="text" id="aiDraftModel" placeholder="Blank = the provider's default reasoning model" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><button type="button" class="combo-btn" aria-label="Show the list of models" tabindex="-1">▾</button><div class="combo-list" role="listbox" hidden></div></span></label>
+        <label class="f">Critic model for the deep review (blank = reasoning model)<span class="combo"><input type="text" id="aiCriticModel" placeholder="Blank = reasoning model" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><button type="button" class="combo-btn" aria-label="Show the list of models" tabindex="-1">▾</button><div class="combo-list" role="listbox" hidden></div></span></label>
+        <label class="f">Embedding model for vector memory<input type="text" id="aiEmbedModel" placeholder="Blank = the provider's default embedding model"></label>
+      </div>
+      <p class="hp note" id="aiModelsStatus" role="status"></p></div>
+      <div class="sgroup"><h4>Context and timing</h4><div class="grid2">
+        <label class="f">Context size per request (larger = fewer, bigger requests)
+          <select id="aiCtx"><option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option><option value="32768">32,768 tokens (recommended)</option><option value="65536">65,536 tokens</option><option value="131072">131,072 tokens</option><option value="200000">200,000 tokens (Provider B)</option></select></label>
+        <label class="f">Reasoning context size
+          <select id="aiDraftCtx"><option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option><option value="32768">32,768 tokens (recommended)</option><option value="65536">65,536 tokens</option><option value="131072">131,072 tokens</option><option value="200000">200,000 tokens (Provider B)</option></select></label>
+        <label class="f">Strategies per review tranche
+          <select id="aiTranche"><option value="1">1 (smallest requests)</option><option value="2">2 (recommended for free keys)</option><option value="3">3</option><option value="4">4 (fewest requests)</option></select></label>
+        <label class="f">Give up after (minutes per request)<input type="number" id="aiMinutes" min="1" max="60" step="1"></label>
+      </div></div>
+      <div class="sgroup"><h4>Your key allowance</h4><div class="grid2">
+        <label class="f">Requests per minute allowed by your key<input type="number" id="aiRpm" min="1" max="1000" step="1"></label>
+        <label class="f">Requests per day allowed by your key (0 = no limit)<input type="number" id="aiRpd" min="0" step="1"></label>
+        <label class="f">Input tokens per minute allowed by your key (0 = no limit)<input type="number" id="aiTpm" min="0" step="1000"></label>
+      </div></div>
+      <label class="live" style="display:block;margin-top:10px"><input type="checkbox" id="aiConsent"> I am authorised to send the material I run through the AI to the external AI provider I chose, and I understand the provider's data-use terms.</label>
+      <label class="live" style="display:block;margin-top:10px"><input type="checkbox" id="aiFocus"> Faster fact extraction: send only the lines that look like facts (amounts, dates, labels, goals, advice items)</label>
+      <details class="more"><summary>About Test connection, Provider B and free-key limits</summary>      <p class="note" style="margin-top:8px">Test connection checks the key or local server, lists the models it can use and times a short answer (for Local AI it also reports whether the model runs on the graphics card or the processor). Long documents are split into pieces that fit the context size.</p>
+      <p class="note" style="margin-top:8px"><b>Provider B</b> is meant for a paid key: its requests are not throttled, strategies are reviewed in the largest tranche, and every audit finding can be verified by it with a quoted passage. <b>Staying inside a free key's allowance (Provider A).</b> Free keys are typically limited to about 5 requests a minute, 250,000 input tokens a minute and 20 requests a day on the default model. APAI spaces its requests to the per-minute limits, reviews strategies in small tranches (one request covers a whole tranche), and pauses before the daily allowance runs out so you can resume after the reset (midnight US Pacific time). <span id="aiUsage"></span></p>
+</details>
+      <div class="actions" style="margin-top:10px"><button class="btn" id="aiTest">Test connection</button><button class="btn" id="aiRefreshModels" type="button">Refresh model list</button><span class="live" id="aiTestOut"></span></div>
+    </fieldset>
+  </div>
+  <div class="dlg-f">
+    <button class="btn utility" id="resetSettings">Reset to defaults</button>
+    <div class="actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="saveSettings">Save and re-scan</button></div>
+  </div>
+</section>
+  </div>
+</main>
+
+<footer class="nav">
+  <button class="btn ghost" id="backBtn" type="button">← Back</button>
+  <div class="mid" id="navMid"></div>
+  <button class="btn primary" id="nextBtn" type="button">Next →</button>
+</footer>
+</div>
+<div class="scan-hero" id="scanHero" aria-hidden="true">
+  <div class="scan-hero-card" id="scanHeroCard">
+    <div class="scan-hero-icon" id="scanHeroIcon"></div>
+    <div class="scan-hero-copy"><b>Audit complete</b><span>Checked. Review the results and remediation.</span></div>
+  </div>
+</div>
+
+<dialog id="auditDlg" aria-labelledby="auditDlgTitle">
+  <div class="dlg-h">
+    <h2 id="auditDlgTitle">Audit an SOA or ROA</h2>
+    <button class="btn" data-close>Close</button>
+  </div>
+  <div class="dlg-b">
+    <p class="note">Upload the SOA as Word (.docx) or PDF to get page numbers. Word files also give header/footer text, tracked changes and comments. Or paste plain text, including any "Page X of Y" footer lines so page numbers can be worked out. Keep the <code>Client: Full Name</code> line so identity checks can run.</p>
+    <button type="button" class="dropstrip" data-browse="fileInput"><span class="ds-icon" aria-hidden="true">⤓</span><span><b>Drag and drop the SOA or ROA here</b>, or click to browse. Word (.docx), PDF or text.</span></button>
+    <textarea id="soaInput" spellcheck="false" aria-label="SOA text"></textarea>
+    <div class="live" id="fileInfo"></div>
+    <div class="live" id="livePreview" aria-live="polite"></div>
+  </div>
+  <div class="dlg-f">
+    <div class="actions">
+      <button class="btn" id="loadSample">Load sample SOA</button>
+      <button class="btn" id="clearInput">Clear</button>
+      <label class="btn" for="fileInput">Upload .docx, .pdf or .txt</label>
+      <input type="file" id="fileInput" accept=".docx,.pdf,.txt,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden">
+    </div>
+    <div class="actions">
+      <button class="btn" data-close>Cancel</button>
+      <button class="btn primary" id="runScan">Run compliance scan</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="clearDlg" aria-labelledby="clearDlgTitle">
+  <div class="dlg-h"><h2 id="clearDlgTitle">Clear all data</h2><button class="btn" data-close>Close</button></div>
+  <div class="dlg-b"><p><b>Are you sure? This action cannot be undone.</b></p><p class="note">This removes the source documents, the final SOA, scan results, strategy reviews, drafts, remediation, the generated SOA and today's request count from this browser, then reloads the page.</p>
+    <label class="live"><input type="checkbox" id="clearSettingsToo"> Also reset Rates &amp; settings (including API keys and learned rules)</label>
+    <label class="live"><input type="checkbox" id="clearLibraryToo"> Also remove my knowledge files and the vector index</label></div>
+  <div class="dlg-f"><span></span><div class="actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="clearGo">Yes, clear everything</button></div></div>
+</dialog>
+<dialog id="printDlg" aria-labelledby="printDlgTitle">
+  <div class="dlg-h"><h2 id="printDlgTitle">Print APAI audit report</h2><button class="btn" data-close>Close</button></div>
+  <div class="dlg-b">
+    <label class="live" style="display:flex;gap:8px"><input type="radio" name="printScope" value="shown"> <span id="printShownLabel"></span></label>
+    <label class="live" style="display:flex;gap:8px"><input type="radio" name="printScope" value="all" checked> <span id="printAllLabel"></span></label>
+    <p class="note">The report is built as its own document and states which option was used, so a filtered report is never mistaken for the full audit. In the print window, choose <b>Save as PDF</b>, turn <b>Background graphics</b> on and <b>Headers and footers</b> off (the report has its own).</p>
+  </div>
+  <div class="dlg-f"><span></span><div class="actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="printGo">Print</button></div></div>
+</dialog>
+
+<dialog id="fbDlg" aria-labelledby="fbDlgTitle">
+  <div class="dlg-h"><h2 id="fbDlgTitle">Mark as not an issue</h2><button class="btn" data-close>Close</button></div>
+  <div class="dlg-b">
+    <p class="summary" id="fbWhat"></p>
+    <fieldset><legend>What should APAI remember?</legend><div id="fbOpts" class="srcgrid"></div></fieldset>
+    <label class="f">Reason (optional, shown in the dismissed list and the printed audit report)<input type="text" id="fbReason" placeholder="e.g. Our adviser; approved template wording"></label>
+  </div>
+  <div class="dlg-f"><span class="live">You can undo this from the dismissed list or Rates &amp; settings.</span><div class="actions"><button class="btn" data-close>Cancel</button><button class="btn primary" id="fbSave">Save</button></div></div>
+</dialog>
+
+
+
+
+
+<script src="js/loader.js"></script>
+</body>
+</html>
