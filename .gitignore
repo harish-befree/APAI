@@ -14,3 +14,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Any env-style file that may hold keys (for example API.env)
+*.env
